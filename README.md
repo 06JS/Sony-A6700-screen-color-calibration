@@ -98,6 +98,10 @@ zig cc -target aarch64-linux -shared -nostdlib -fPIC -O2 -s -o pilot_dcal.so src
 - ⚠️ Pilot 与 **PowerBox** 不兼容（PowerBox 严格拦截 Pilot）；与 Powerful6700 的共存方案未验证成功。
 - 只适配 A6700 2.00；地址全是该固件版本的。
 
+## Keywords / 搜索关键词
+
+Sony A6700, ILCE-6700, Sony Alpha, screen color calibration, display color calibration, LCD color calibration, LCD tint, color temperature, gamma, saturation, contrast, color matrix, Pilot module, A6700 firmware 2.00, 屏幕颜色校准, 屏幕校色, 屏幕色彩校准, 目视校准, 色温, 色调, 饱和, 对比, 伽马, 老陈, 苹果风
+
 ## 许可与致谢
 
 本项目代码 **GPL-3.0-only**；详见 [LICENSE](LICENSE)。
