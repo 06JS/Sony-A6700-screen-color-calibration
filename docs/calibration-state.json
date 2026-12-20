@@ -1,0 +1,153 @@
+{
+ "status": "paused-keep-progress",
+ "updated": "2026-12-20",
+ "note": "user: 校色先不要动，进度和参数保留好",
+ "device_state": "sent for repair, restored to official 2.00; calibration modules not installed",
+ "params": {
+  "names": [
+   "色温",
+   "色调",
+   "饱和",
+   "对比",
+   "伽马",
+   "红",
+   "绿",
+   "蓝"
+  ],
+  "min": -30,
+  "max": 30
+ },
+ "presets": {
+  "custom": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "d65": [
+   6,
+   2,
+   0,
+   2,
+   0,
+   0,
+   0,
+   0
+  ],
+  "laochen": [
+   -1,
+   -3,
+   -3,
+   -2,
+   -15,
+   0,
+   1,
+   0
+  ],
+  "cool": [
+   -8,
+   0,
+   4,
+   6,
+   2,
+   0,
+   0,
+   0
+  ],
+  "hicon": [
+   2,
+   0,
+   6,
+   12,
+   5,
+   0,
+   0,
+   0
+  ],
+  "lowsat": [
+   0,
+   0,
+   -14,
+   2,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "last_applied": {
+  "preset": "laochen",
+  "gain_q8": [
+   256,
+   256,
+   256
+  ],
+  "mtx2": [
+   478,
+   27,
+   3,
+   8,
+   508,
+   3,
+   8,
+   27,
+   475
+  ],
+  "flags": "0x1B",
+  "master": 1
+ },
+ "files": {
+  "dcal_visual_custom.bin": {
+   "size": 712,
+   "sha256": "65762f97b068ddba4d0ce1146172f205f5b7d055df1ae0c42ef869903aa171c5"
+  },
+  "dcal_visual_d65.bin": {
+   "size": 712,
+   "sha256": "72a7e4d1e71f97411632c6ec0ff3b8ebb69204096cdf24aad260962d7b51ea17"
+  },
+  "dcal_visual_laochen.bin": {
+   "size": 712,
+   "sha256": "bae93dc4cd3de5be8cc3744786b45519c3ad2ceebb666d4c610255ab0b14fcf2"
+  },
+  "dcal_visual_cool.bin": {
+   "size": 712,
+   "sha256": "4ef71106c3e324dea485159eda1b33da38f6b76fb0f2e2dc5bfa3e95135aac7a"
+  },
+  "dcal_visual_hicon.bin": {
+   "size": 712,
+   "sha256": "6e40b574dfd7315bf9e4bf0f75382e7de58f916d4be1d443beb6cba7d246abb3"
+  },
+  "dcal_visual_lowsat.bin": {
+   "size": 712,
+   "sha256": "522b708343cc3aa56fea999f6248fe26aff123a0da28229c91a300f91c73099c"
+  },
+  "dcal_visual.py": {
+   "size": 10051,
+   "sha256": "b75c8c5854574fce3e39d1ef08a13014bbab6d046adf66561aad8cd80b2692ec"
+  },
+  "gen_visual_tables.py": {
+   "size": 1824,
+   "sha256": "8f64b34800d2900aba9a3be0d3e47fb8560c9b32c046a0e18c83d75f86c270bd"
+  },
+  "visual_tables.h": {
+   "size": 32085,
+   "sha256": "0b5c354d74e8fd35470dd243c5a9f133ce1cf6321d0e9db849b8442cd189a2b5"
+  },
+  "pilot_dcal_v14.c": {
+   "size": 21650,
+   "sha256": "6cb6b0349dc848c4bf3910de7955c23d181af7cb343394e841de7acb3a47fe90"
+  },
+  "pilot_dcal_v14.so": {
+   "size": 32976,
+   "sha256": "d3a046c036343087d037785721dd157a8185f9670663cc215a5c6cedf810a154"
+  },
+  "pilot_menu_ui.so": {
+   "size": 85232,
+   "sha256": "12537d3a172cc73e474db7b6054452f04be4c7d2cde9b7ecc62b6b91ce1efec4"
+  }
+ }
+}
