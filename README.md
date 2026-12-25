@@ -36,23 +36,6 @@ Sony **ILCE-6700（A6700）固件 2.00** 的 LCD 目视校色：通过 [Himpq/Pi
 - 冷启动 / 唤醒（watchdog 重装）后**自动 apply**
 - 配置存 SD：`dcal.bin`（DCL2 712B）+ `visual.cfg`（8 参数文本）
 
-## 安装（前提：已有 Pilot 框架）
-
-需要相机上已经装好 **Pilot** 的 AP DT_INIT patch + **CP UIPC v4** patch（由 PilotManager 安装）。
-然后把 `sd/pilot/` 整个目录拷到 SD 卡根（即 `/pilot/...`）：
-
-```
-/pilot/pilot_menu_ui.so               官方 menu_ui 0.4.0（MIT）
-/pilot/pilot_dcal.so                  ← 本项目的模块（V14 最终版，32976B）
-/pilot/modules.json                   {"modules":["pilot_menu_ui.so","pilot_dcal.so"]}
-/pilot/modules/pilot_dcal/dcal.bin    当前生效的 DCL2（本仓库给的是「老陈」预设）
-```
-
-完整冷启动 → 开机即生效。
-菜单：**MENU → 自定义设置 → Pilot → pilot_dcal.so** → 「屏幕校色 (LCD)」+「目视校准 ▶」。
-
-回退：把「屏幕校色 (LCD)」改 OFF（立刻恢复原色）；或把 `pilot_dcal.so` 从 `modules.json` 去掉后冷启动。
-
 ### 6 个预设（向量：色温,色调,饱和,对比,伽马,红,绿,蓝）
 
 | 预设 | ID | 值 |
