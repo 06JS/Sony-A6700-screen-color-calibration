@@ -66,8 +66,8 @@ A6700 屏幕校色 一键移植（Pilot 框架 + SD 组合包）
 
         失败时重试前可以先选 7「清理 staging 残留」。
 
-【runtime 怎么来（GitHub 版不含 runtime 二进制）】
-  脚本需要 PilotManager 的 runtime（python + pilot 工具）。
-  方式 A：把 D:\下载\PilotManager-win64\PilotManager\runtime 整个文件夹复制到本目录并命名为 runtime
-  方式 B：设置环境变量 PILOT_RUNTIME 指向 ...\PilotManager\runtime
-  （本机已自动探测 D:\下载\PilotManager-win64\PilotManager\runtime）
+【runtime 说明】
+  * GitHub Release 的「完整套件」zip（A6700-screen-color-portable-v1.0-win64.zip）已内置 runtime，
+    解压后直接双击「一键移植.bat」，开箱即用。
+  * 若只是从仓库克隆（仓库不含 runtime 二进制）：把 PilotManager 的 runtime 复制到本目录并命名为 runtime，
+    或设置环境变量 PILOT_RUNTIME 指向 ...\PilotManager\runtime。

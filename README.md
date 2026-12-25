@@ -67,10 +67,11 @@ Sony **ILCE-6700（A6700）固件 2.00** 的 LCD 目视校色：通过 [Himpq/Pi
 ## 一键移植工具（`tools/oneclick/`）
 
 给已刷回官方 2.00 的相机恢复「Pilot 框架 + 校色/自动识别 SD 组合包」。
+- **⬇ 开箱即用完整套件（内置 runtime，解压 → 双击 `一键移植.bat`）：[A6700-screen-color-portable-v1.0-win64.zip](https://github.com/06JS/Sony-A6700-screen-color-calibration/releases/download/portable-v1.0/A6700-screen-color-portable-v1.0-win64.zip)**
 
 - 内容：`一键移植.bat`（交互菜单）+ `助手.py` + `cp_helper.py` + `sd/pilot/`
   （`pilot_menu_ui.so` **0.5.0** + `pilot_dcal.so` V14 + `pilot_auto_recog.so` 0.1.0-test.1 + `dcal.bin` 老陈预设 + `modules.json`）
-- 前置：PilotManager 的 runtime（本仓库不带 Python runtime 二进制）。把 `...\PilotManager\runtime` 复制到 `tools/oneclick/runtime`，或设置环境变量 `PILOT_RUNTIME`。
+- 前置：release 的**完整套件 zip 已内置 runtime**（开箱即用）。若用源码仓库里的 `tools/oneclick/`（仓库不带 runtime 二进制）：把 `...\PilotManager\runtime` 复制到 `tools/oneclick/runtime`，或设置环境变量 `PILOT_RUNTIME`。
 - 用法：相机开机、USB 切到 **MSC** → 双击 `一键移植.bat` → 选 1 一键移植：
   只读检查 → 装 Pilot AP → 提示冷启动 → CP UIPC v4 检查/安装 → 提示冷启动 → 选 SD 卡写入组合包。
 - 分步菜单：2 只读检查 / 3 AP 安装 / 4 CP 检查 / 5 CP 安装 / 6 写 SD / 7 清 staging / 8 日志。

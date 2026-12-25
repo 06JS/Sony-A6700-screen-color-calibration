@@ -47,6 +47,7 @@
 | PowerBox guard 分析：拦截 Pilot 的是 base 1413 guard 里的 `/usr/lib` 0xE880000/0xE880200 + WBI2 nflasha5@0 | 分析 | 离线静态比对 |
 | **一键移植工具** `tools/oneclick/`（`一键移植.bat`：AP → 冷启动 → CP UIPC v4 → 冷启动 → 写 SD） | 离线 | `助手.py --selftest` PASS；未真机 |
 | **SD 组合包**：menu_ui **0.5.0**（109,816 B `3b14a0a3…`）+ `pilot_dcal` V14 + `pilot_auto_recog` 0.1.0-test.1（38,648 B `9aa5db31…`）+ 老陈 `dcal.bin` | 离线 | 3 个 .so 哈希校验 OK；未真机 |
+| **完整套件 zip**（含 runtime，开箱即用）：GitHub Release `portable-v1.0` → `A6700-screen-color-portable-v1.0-win64.zip` | 离线 | selftest PASS；未真机 |
 
 > ⚠️ 相机送修回来是官方 2.00 stock；V19/V20 共存 fork 还没在真机上跑过。只恢复**已成功的校色**：从装 Pilot 开始 → SD 模块即可。
 
