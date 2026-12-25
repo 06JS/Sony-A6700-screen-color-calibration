@@ -24,5 +24,6 @@
 
 - 本仓库的 `src/`、`sd/pilot/pilot_dcal.so`、`presets/*.bin`：作者自写，GPL-3.0-only。
   `sd/pilot/pilot_menu_ui.so` 为 Himpq 官方发布件（MIT）。
+- `tools/oneclick/sd/pilot/` 中的 `pilot_menu_ui.so`（官方 MenuUI 0.5.0，MIT）与 `pilot_auto_recog.so`（Auto Subject Recognition 0.1.0-test.1，Himpq/Pilot release 发布件）来自 Himpq/Pilot；`pilot_dcal.so` 与 `dcal.bin` 为本项目。
 - 若转载/二次分发，请同时保留本 NOTICE 与 `licenses/` 下的许可文本。
 - 本仓库与 Sony 公司无关；修改固件可能影响保修、导致数据丢失或无法启动，风险自负。

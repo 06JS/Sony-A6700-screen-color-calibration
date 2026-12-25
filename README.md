@@ -22,6 +22,7 @@ Sony **ILCE-6700（A6700）固件 2.00** 的 LCD 目视校色：通过 [Himpq/Pi
 | **A6700 2.00 LCD 目视校色 V13/V14**（8 参数 / 6 预设 / 实时 / 开机自动 / 可回退） | ✅ **已真机验证** |
 | Powerful6700 + Pilot 共存 fork guard 兼容层（V19 核心 17 guard + V20 FL23 原生载荷） | 🟡 仅离线（tests OK），未上真机 |
 | 安装器 GUI 源码（tkinter，写 SD + 校验 / 预设 / 8 参数） | 🟡 离线 selftest PASS；exe 未完成 |
+| 一键移植工具（`tools/oneclick/`：bat 交互 + SD 组合包 menu_ui 0.5.0 + dcal V14 + pilot_auto_recog 0.1.0-test.1） | 🟡 离线 selftest PASS，未真机 |
 | V17 三方混搭 / PowerBox+Pilot / 整机虚拟机 | ⛔ 未成功或不做 |
 
 完整清单、证据、失败教训与下一步：[STATUS.md](STATUS.md)
@@ -63,6 +64,19 @@ Sony **ILCE-6700（A6700）固件 2.00** 的 LCD 目视校色：通过 [Himpq/Pi
 | 高对比 | hicon | (2,0,6,12,5,0,0,0) |
 | 低饱和 | lowsat | (0,0,-14,2,0,0,0,0) |
 
+## 一键移植工具（`tools/oneclick/`）
+
+给已刷回官方 2.00 的相机恢复「Pilot 框架 + 校色/自动识别 SD 组合包」。
+
+- 内容：`一键移植.bat`（交互菜单）+ `助手.py` + `cp_helper.py` + `sd/pilot/`
+  （`pilot_menu_ui.so` **0.5.0** + `pilot_dcal.so` V14 + `pilot_auto_recog.so` 0.1.0-test.1 + `dcal.bin` 老陈预设 + `modules.json`）
+- 前置：PilotManager 的 runtime（本仓库不带 Python runtime 二进制）。把 `...\PilotManager\runtime` 复制到 `tools/oneclick/runtime`，或设置环境变量 `PILOT_RUNTIME`。
+- 用法：相机开机、USB 切到 **MSC** → 双击 `一键移植.bat` → 选 1 一键移植：
+  只读检查 → 装 Pilot AP → 提示冷启动 → CP UIPC v4 检查/安装 → 提示冷启动 → 选 SD 卡写入组合包。
+- 分步菜单：2 只读检查 / 3 AP 安装 / 4 CP 检查 / 5 CP 安装 / 6 写 SD / 7 清 staging / 8 日志。
+- ⚠️ **尚未真机验证**（离线 selftest PASS）。`menu_ui 0.5.0` 是新组合，`pilot_dcal` 的菜单需真机确认；旧的 `sd/pilot/`（menu_ui 0.4.0 + dcal）仍是已真机验证的配置，留作回退。
+- `pilot_auto_recog.so` 来自 Himpq/Pilot release `auto-recog-v0.1.0-test.1`（38,648 B，sha256 `9aa5db31…`），依赖 MenuUI。
+
 ## 仓库结构
 
 ```
@@ -74,6 +88,7 @@ sd/pilot/  拷到 SD 的成品（含官方 menu_ui）
 presets/   dcal_visual_*.bin × 6
 docs/      IMPLEMENTATION.zh.md（思路与实现方式）、CALIBRATION-STATE.md（参数/哈希冻结档案）、research/（V02..V20 过程记录）
 licenses/  menu_ui-LICENSE.txt (MIT) 等
+tools/oneclick/  一键移植工具：bat + 助手.py + cp_helper.py + sd 组合包(menu_ui 0.5.0/dcal V14/auto_recog)
 LICENSE    GPL-3.0-only
 NOTICE.md  上游项目与许可
 ```

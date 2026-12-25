@@ -45,6 +45,8 @@
 | V20 FL23 原生 reader/writer 补 Pilot 态：4 个 guard 标 `pilot_recognized` + entry 42 加 `pilot_unmanaged_sha256=7c39e75a…` + 重算 profile sha `e3afe279…` + 重建 ELF | 离线 | `test_fl23_package` 58 tests OK（含 unicorn 模拟） |
 | 安装器 GUI 源码（tkinter）：SD 检测 / 6 预设滑杆 / 8 参数 / 写 SD + SHA 校验 / 移除模块 | 离线 | `python a6700_cal_installer.py --selftest` PASS；exe 打包未完成（叫停） |
 | PowerBox guard 分析：拦截 Pilot 的是 base 1413 guard 里的 `/usr/lib` 0xE880000/0xE880200 + WBI2 nflasha5@0 | 分析 | 离线静态比对 |
+| **一键移植工具** `tools/oneclick/`（`一键移植.bat`：AP → 冷启动 → CP UIPC v4 → 冷启动 → 写 SD） | 离线 | `助手.py --selftest` PASS；未真机 |
+| **SD 组合包**：menu_ui **0.5.0**（109,816 B `3b14a0a3…`）+ `pilot_dcal` V14 + `pilot_auto_recog` 0.1.0-test.1（38,648 B `9aa5db31…`）+ 老陈 `dcal.bin` | 离线 | 3 个 .so 哈希校验 OK；未真机 |
 
 > ⚠️ 相机送修回来是官方 2.00 stock；V19/V20 共存 fork 还没在真机上跑过。只恢复**已成功的校色**：从装 Pilot 开始 → SD 模块即可。
 

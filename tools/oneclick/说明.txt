@@ -1,0 +1,73 @@
+A6700 屏幕校色 一键移植（Pilot 框架 + SD 组合包）
+
+========================================================
+
+
+
+【怎么用】
+
+  双击「一键移植.bat」→ 看到菜单。
+
+  推荐选 1（一键移植），按提示冷启动/回车。
+
+
+
+  相机要求：开机、USB 在 MSC（海量存储器）模式；电量充足；USB 线稳定。
+
+  （Windows 若已装过 PilotManager 的 0E76 驱动即可直接连；没有的话先用 PilotManager 连一次）
+
+
+
+【一键流程会做什么】
+
+  1) 只读检查（pilot.py flash check）
+
+  2) 安装 Pilot AP 补丁（AP DT_INIT + /usr/lib/pilot.so）
+
+  3) 提示你完整冷启动（关机 → 取电池≥10秒 → 装回 → 开机；若掉 HID 就切回 MSC）
+
+  4) CP UIPC v4 检查 → 安装
+
+  5) 提示再冷启动一次
+
+  6) 写入 SD 组合包（要选 SD 卡盘符/路径；SD 用读卡器插电脑就行）
+
+
+
+【SD 组合包含什么】（sd\pilot\ → 拷到 SD 卡 /pilot/）
+
+  pilot_menu_ui.so     MenuUI 0.5.0     109,816 B  sha 3b14a0a3…
+
+  pilot_dcal.so        屏幕校色 V14      32,976 B  sha d3a046c0…
+
+  pilot_auto_recog.so  自动主体识别      38,648 B  sha 9aa5db31…
+
+  modules/pilot_dcal/dcal.bin  老陈预设 DCL2 712 B
+
+  modules.json         ["pilot_menu_ui.so","pilot_dcal.so","pilot_auto_recog.so"]
+
+
+
+【目录说明】
+
+  runtime\   从 D:\下载\PilotManager-win64\PilotManager\runtime 拷来的旧版工具（python + pilot 工具；26MB）
+
+  sd\        组合包源文件（哈希在助手 selftest 里校验）
+
+  state\     本工具的状态/备份记录（首次运行时生成）
+
+  logs\      每一步的日志（时间戳-步骤名.log）
+
+
+
+【不包含】V20 Powerful6700 共存 fork（未真机验证）——那是另一条线。
+
+【注意】一键流程是脚本按顺序调用 Pilot 官方 flash 命令；中途失败就停下看图/日志。
+
+        失败时重试前可以先选 7「清理 staging 残留」。
+
+【runtime 怎么来（GitHub 版不含 runtime 二进制）】
+  脚本需要 PilotManager 的 runtime（python + pilot 工具）。
+  方式 A：把 D:\下载\PilotManager-win64\PilotManager\runtime 整个文件夹复制到本目录并命名为 runtime
+  方式 B：设置环境变量 PILOT_RUNTIME 指向 ...\PilotManager\runtime
+  （本机已自动探测 D:\下载\PilotManager-win64\PilotManager\runtime）
