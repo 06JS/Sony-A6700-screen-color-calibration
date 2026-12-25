@@ -15,6 +15,17 @@ Sony **ILCE-6700（A6700）固件 2.00** 的 LCD 目视校色：通过 [Himpq/Pi
 状态：在作者的一台 ILCE-6700 / 2.00 上做过真机验证（用户目视 + CP 内存探针，2026-12-20）。
 **项目目前暂停（2026-12-20），仅供研究参考；不保证其他机器/固件版本。** 见 [docs/CALIBRATION-STATE.md](docs/CALIBRATION-STATE.md)。
 
+## 成果总览（截至 2026-12-25）
+
+| 范围 | 状态 |
+|---|---|
+| **A6700 2.00 LCD 目视校色 V13/V14**（8 参数 / 6 预设 / 实时 / 开机自动 / 可回退） | ✅ **已真机验证** |
+| Powerful6700 + Pilot 共存 fork guard 兼容层（V19 核心 17 guard + V20 FL23 原生载荷） | 🟡 仅离线（tests OK），未上真机 |
+| 安装器 GUI 源码（tkinter，写 SD + 校验 / 预设 / 8 参数） | 🟡 离线 selftest PASS；exe 未完成 |
+| V17 三方混搭 / PowerBox+Pilot / 整机虚拟机 | ⛔ 未成功或不做 |
+
+完整清单、证据、失败教训与下一步：[STATUS.md](STATUS.md)
+
 ## 特性
 
 - 8 参数（−30..+30）：**色温、色调、饱和、对比、伽马、红、绿、蓝**（菜单里是 16 格滑动窗口 ENUM）
@@ -61,7 +72,7 @@ src/       pilot_dcal.c（主模块：菜单 + 8 参数 → DCL2 + v7 跳板 + �
            v07_kick6.S / v07_kick3.ld（v7 跳板汇编参考）
 sd/pilot/  拷到 SD 的成品（含官方 menu_ui）
 presets/   dcal_visual_*.bin × 6
-docs/      IMPLEMENTATION.zh.md（思路与实现方式）、CALIBRATION-STATE.md（参数/哈希冻结档案）、research/（V02..V18 过程记录）
+docs/      IMPLEMENTATION.zh.md（思路与实现方式）、CALIBRATION-STATE.md（参数/哈希冻结档案）、research/（V02..V20 过程记录）
 licenses/  menu_ui-LICENSE.txt (MIT) 等
 LICENSE    GPL-3.0-only
 NOTICE.md  上游项目与许可
